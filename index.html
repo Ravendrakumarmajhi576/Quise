@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Career Inspire – Online Examination</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <div id="login" class="center">
+        <h1>Career Inspire</h1>
+        <p class="exam-name">Online Examination Portal</p>
+        <input type="text" id="roll" placeholder="Enter Roll Number">
+        <input type="password" id="password" placeholder="Enter Password">
+        <button onclick="login()">Login</button>
+    </div>
+
+    <!-- WAIT SCREEN -->
+    <div id="wait" class="center hidden">
+        <h1>Exam will start shortly</h1>
+        <p id="waitTime"></p>
+    </div>
+
+    <!-- EXAM -->
+    <div id="exam" class="hidden">
+
+        <!-- CAMERA PREVIEW -->
+<div class="camera-box">
+    <video id="camera" autoplay muted playsinline></video>
+</div>
+
+
+        <!-- WATERMARK -->
+<div id="watermark"></div>
+
+<p id="timer">20:00</p>
+
+<div id="questionBox"></div>
+
+
+
+
+
+        <div id="watermark"></div>
+
+        <div class="center">
+            <h1>Career Inspire – Examination</h1>
+           
+            <p id="setName"></p>
+        </div>
+
+        <div class="exam-layout">
+            <div class="sidebar">
+                <p>Attempted <span id="attempted">0</span></p>
+                <p>Visited Only <span id="visitedOnly">0</span></p>
+                <p>Not Attempted <span id="notAttempted">0</span></p>
+                <p>Total <span id="totalQ">0</span></p>
+            </div>
+
+            <div class="main">
+                <div class="question" id="question"></div>
+                <div class="options" id="options"></div>
+                <button class="next-btn" onclick="nextQuestion()">Next</button>
+            </div>
+
+
+            <div class="btn-group hidden" id="examButtons">
+    <button onclick="prevQuestion()">Previous</button>
+    <button onclick="saveAndNext()">Save & Next</button>
+    <button onclick="nextQuestion()">Next</button>
+    <button class="submit-btn" onclick="finishExam()">Submit</button>
+</div>
+
+        </div>
+    </div>
+
+</div>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
